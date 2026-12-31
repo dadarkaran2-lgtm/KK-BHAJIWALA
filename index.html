@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>के. के. भाजीवाला — वारजे गावठाण</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       --green: #1b6b3a;
@@ -112,14 +113,14 @@
       cursor: pointer;
     }
     .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
-    .checkout, .receipt-box {
+    .checkout, .receipt-box, .tracker-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       margin-top: 18px;
     }
-    .checkout h2, .receipt-box h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .checkout h2, .receipt-box h2, .tracker-box h2 { margin: 0 0 12px; font-size: 1.15rem; }
     .shop-meta {
       background: var(--green-light);
       border-radius: 10px;
@@ -195,13 +196,13 @@
       white-space: pre-wrap;
       line-height: 1.45;
     }
-    .receipt-actions {
+    .receipt-actions, .tracker-controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-top: 12px;
     }
-    .btn-print, .btn-copy, .btn-map, .btn-wa {
+    .btn-print, .btn-copy, .btn-map, .btn-wa, .btn-stop {
       padding: 10px 14px;
       border-radius: 10px;
       border: none;
@@ -214,6 +215,20 @@
     .btn-copy { background: var(--blue); color: #fff; }
     .btn-wa { background: #25d366; color: #0b2615; }
     .btn-map { background: var(--green-light); color: var(--green); border: 1px solid var(--green); }
+    .btn-stop { background: #dc2626; color: #fff; }
+    #liveMap {
+      height: 290px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      z-index: 1;
+    }
+    .tracker-status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
     .cart-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
@@ -234,8 +249,95 @@
       font-weight: 800;
       font-size: 0.9rem;
     }
+    .success-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .success-modal.show { display: flex; }
+    .success-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.28s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .phonepe-tick {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.16);
+      animation: pulseRing 1.2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.35); }
+      70% { box-shadow: 0 0 0 16px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .phonepe-tick svg {
+      width: 46px;
+      height: 46px;
+      stroke: #ffffff;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 70;
+      stroke-dashoffset: 70;
+      animation: drawCheck 0.45s ease forwards 0.12s;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    .success-title {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.45;
+    }
+    .success-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .success-actions { display: grid; gap: 8px; }
+    .success-btn-primary {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .success-btn-wa {
+      display: block;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 12px;
+      background: #25d366;
+      color: #0b2615;
+      font-weight: 800;
+    }
     @media print {
-      header, .toolbar, #productGrid, #checkoutSection, .cart-bar, .receipt-actions { display: none !important; }
+      header, .toolbar, #productGrid, #checkoutSection, #trackerBox, .cart-bar, .receipt-actions, .success-modal { display: none !important; }
       body { background: #fff; padding: 0; }
       .receipt-box { border: none; box-shadow: none; margin: 0; padding: 0; }
     }
@@ -305,6 +407,21 @@
         <a class="btn-map" href="tel:+918485860574">📞 Call करा</a>
       </div>
     </section>
+
+    <section class="tracker-box" id="trackerBox">
+      <h2>🛵 लाईव्ह डिलिव्हरी लोकेशन (Firebase)</h2>
+      <div class="field" style="margin-bottom:8px;">
+        <label for="trackOrderId">ऑर्डर / पावती क्रमांक (उदा. KK-123456)</label>
+        <input id="trackOrderId" type="text" placeholder="KK-XXXXXX टाका" />
+      </div>
+      <div class="tracker-controls">
+        <button type="button" class="btn-print" id="startLiveBtn">📡 डिलिव्हरी सुरू करा (Live GPS)</button>
+        <button type="button" class="btn-stop" id="stopLiveBtn">⏹️ डिलिव्हरी थांबवा</button>
+        <button type="button" class="btn-copy" id="watchOrderBtn">👁️ ग्राहकाचा लाईव्ह नकाशा पहा</button>
+      </div>
+      <div class="tracker-status" id="trackerStatus">ऑर्डर क्रमांक टाकून लाईव्ह ट्रॅकिंग सुरू किंवा पहा.</div>
+      <div id="liveMap"></div>
+    </section>
   </main>
 
   <div class="cart-bar">
@@ -312,7 +429,27 @@
     <a href="#checkoutSection">ऑर्डर पूर्ण करा</a>
   </div>
 
-  <script>
+  <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-card">
+      <div class="phonepe-tick" aria-hidden="true">
+        <svg viewBox="0 0 52 52">
+          <polyline points="14 27 23 36 39 17"></polyline>
+        </svg>
+      </div>
+      <h3 class="success-title" id="successTitle">तुमची ऑर्डर यशस्वीरित्या के. के. भाजीवाला यांच्याकडे प्राप्त झाली.</h3>
+      <div class="success-meta" id="successMeta"></div>
+      <div class="success-actions">
+        <button type="button" class="success-btn-primary" id="closeSuccessBtn">पावती पहा</button>
+        <a class="success-btn-wa" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer">WhatsApp वर कन्फर्मेशन पाठवा</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
     const CONFIG = {
       SHOP_NAME: "के. के. भाजीवाला",
       OWNER_NAME: "श्री कुमार शेलार",
@@ -322,6 +459,20 @@
       SHOP_MAP_QUERY: "Warje Gavthan, Pune",
       CURRENCY: "₹"
     };
+
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT"
+    };
+
+    const firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (firebaseReady) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getDatabase(app);
+    }
 
     const PRODUCTS = [
       { id: 1, name: "कोथिंबीर", category: "पालेभाज्या", unit: "1 जुडी", price: 15 },
@@ -368,6 +519,14 @@
     const cart = {};
     let gpsData = { coords: null, reverseAddress: "" };
     let lastReceiptText = "";
+    let watchId = null;
+    let activeListenerRef = null;
+
+    const map = L.map("liveMap").setView([18.486, 73.803], 15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+    const riderMarker = L.marker([18.486, 73.803]).addTo(map).bindPopup("के. के. भाजीवाला डिलिव्हरी");
 
     function applyShopInfo() {
       document.title = `${CONFIG.SHOP_NAME} — ${CONFIG.AREA}`;
@@ -513,6 +672,7 @@
       const mapLink = gpsData.coords
         ? `https://maps.google.com/?q=${gpsData.coords.lat},${gpsData.coords.lng}`
         : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address + ", " + CONFIG.SHOP_MAP_QUERY)}`;
+      const trackUrl = `${window.location.origin}${window.location.pathname}?track=${encodeURIComponent(invoiceNo)}`;
 
       const lines = items.map(i => `• ${i.name} (${i.qty} × ${i.unit}) = ${CONFIG.CURRENCY}${i.subtotal}`);
       const receipt = [
@@ -530,6 +690,7 @@
         `करंट ॲड्रेस: ${address}`,
         gpsData.reverseAddress ? `GPS पत्ता: ${gpsData.reverseAddress}` : "",
         `Location: ${mapLink}`,
+        `Live Track: ${trackUrl}`,
         cleanPhone ? `Customer Call: tel:+91${cleanPhone}` : "",
         "--------------------------------",
         "भाज्यांची यादी:",
@@ -542,14 +703,112 @@
       const waUrl = `https://wa.me/${CONFIG.ADMIN_WHATSAPP}?text=${encodeURIComponent(receipt)}`;
 
       lastReceiptText = receipt;
+      document.getElementById("trackOrderId").value = invoiceNo;
       document.getElementById("receiptPaper").textContent = receipt;
       document.getElementById("mapActionLink").href = mapLink;
       document.getElementById("waOrderLink").href = waUrl;
-      const box = document.getElementById("receiptBox");
-      box.style.display = "block";
-      box.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("receiptBox").style.display = "block";
 
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (firebaseReady && db) {
+        set(ref(db, `orders/${invoiceNo}/info`), {
+          customer: name,
+          phone,
+          address,
+          total,
+          createdAt: Date.now()
+        }).catch(() => {});
+      }
+
+      document.getElementById("successTitle").textContent =
+        `तुमची ऑर्डर यशस्वीरित्या ${CONFIG.SHOP_NAME} यांच्याकडे प्राप्त झाली.`;
+      document.getElementById("successMeta").innerHTML =
+        `पावती क्र.: <strong>${invoiceNo}</strong> | एकूण बिल: <strong>${CONFIG.CURRENCY}${total}</strong><br>` +
+        `दुकानदार: ${CONFIG.OWNER_NAME} (${CONFIG.AREA})`;
+      document.getElementById("modalWaLink").href = waUrl;
+      document.getElementById("successModal").classList.add("show");
+    });
+
+    function watchOrder(orderId) {
+      const statusEl = document.getElementById("trackerStatus");
+      if (!orderId) {
+        statusEl.textContent = "कृपया ऑर्डर क्रमांक (उदा. KK-123456) टाका.";
+        return;
+      }
+      if (!firebaseReady || !db) {
+        statusEl.textContent = "Firebase कॉन्फिगरेशन बाकी आहे — FIREBASE_CONFIG मध्ये तुमची माहिती भरा.";
+        return;
+      }
+      if (activeListenerRef) off(activeListenerRef);
+      activeListenerRef = ref(db, `orders/${orderId}/live`);
+      statusEl.textContent = `ऑर्डर ${orderId} साठी लाईव्ह लोकेशन पाहत आहे...`;
+
+      onValue(activeListenerRef, (snap) => {
+        const data = snap.val();
+        if (!data || typeof data.lat !== "number" || typeof data.lng !== "number") {
+          statusEl.textContent = `ऑर्डर ${orderId}: डिलिव्हरी अजून सुरू झालेली नाही.`;
+          return;
+        }
+        riderMarker.setLatLng([data.lat, data.lng]);
+        map.setView([data.lat, data.lng], 16);
+        const timeText = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString("mr-IN") : "";
+        statusEl.textContent = `🛵 डिलिव्हरी सुरू (${data.lat.toFixed(5)}, ${data.lng.toFixed(5)}) | अपडेट: ${timeText}`;
+      });
+    }
+
+    document.getElementById("startLiveBtn").addEventListener("click", () => {
+      const orderId = document.getElementById("trackOrderId").value.trim();
+      const statusEl = document.getElementById("trackerStatus");
+      if (!orderId) {
+        statusEl.textContent = "डिलिव्हरी सुरू करण्यापूर्वी ऑर्डर क्रमांक टाका.";
+        return;
+      }
+      if (!firebaseReady || !db) {
+        statusEl.textContent = "Firebase कॉन्फिगरेशन बाकी आहे — FIREBASE_CONFIG मध्ये तुमची माहिती भरा.";
+        return;
+      }
+      if (!navigator.geolocation) {
+        statusEl.textContent = "या फोनमध्ये GPS उपलब्ध नाही.";
+        return;
+      }
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          riderMarker.setLatLng([lat, lng]);
+          map.setView([lat, lng], 16);
+          set(ref(db, `orders/${orderId}/live`), {
+            lat,
+            lng,
+            updatedAt: Date.now()
+          }).catch(() => {});
+          statusEl.textContent = `📡 लाईव्ह शेअर सुरू (${orderId}) — ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        },
+        () => {
+          statusEl.textContent = "GPS परवानगी नाकारली गेली किंवा सिग्नल नाही.";
+        },
+        { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+      );
+      watchOrder(orderId);
+    });
+
+    document.getElementById("stopLiveBtn").addEventListener("click", () => {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      document.getElementById("trackerStatus").textContent = "⏹️ लाईव्ह डिलिव्हरी ट्रॅकिंग थांबवले.";
+    });
+
+    document.getElementById("watchOrderBtn").addEventListener("click", () => {
+      const orderId = document.getElementById("trackOrderId").value.trim();
+      watchOrder(orderId);
+    });
+
+    document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+      document.getElementById("successModal").classList.remove("show");
+      document.getElementById("receiptBox").scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
@@ -568,6 +827,15 @@
     renderCategories();
     renderProducts();
     renderSummary();
+
+    const params = new URLSearchParams(window.location.search);
+    const trackParam = params.get("track");
+    if (trackParam) {
+      document.getElementById("trackOrderId").value = trackParam;
+      watchOrder(trackParam);
+      document.getElementById("trackerBox").scrollIntoView({ behavior: "smooth" });
+    }
   </script>
 </body>
 </html>
+        
