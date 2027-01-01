@@ -56,7 +56,7 @@
     .action-wa { background: #25d366; color: #0b2615; }
     .container { max-width: 920px; margin: 0 auto; padding: 14px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, textarea, button { font-family: inherit; font-size: 0.95rem; }
+    input, select, textarea, button { font-family: inherit; font-size: 0.95rem; }
     .search {
       flex: 1 1 220px;
       padding: 10px 12px;
@@ -75,6 +75,44 @@
       font-weight: 600;
     }
     .cat-btn.active { background: var(--green); color: #fff; }
+    .add-box, .checkout, .receipt-box, .tracker-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .add-box h2, .checkout h2, .receipt-box h2, .tracker-box h2 { margin: 0 0 12px; font-size: 1.12rem; }
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .add-grid input, .add-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .add-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reset-btn {
+      background: #fff;
+      color: #b91c1c;
+      border: 1px solid #b91c1c;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -112,14 +150,6 @@
       cursor: pointer;
     }
     .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
-    .checkout, .receipt-box, .tracker-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 18px;
-    }
-    .checkout h2, .receipt-box h2, .tracker-box h2 { margin: 0 0 12px; font-size: 1.15rem; }
     .shop-meta {
       background: var(--green-light);
       border-radius: 10px;
@@ -263,76 +293,22 @@
       padding: 26px 20px;
       text-align: center;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-      animation: popIn 0.28s ease-out;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.86); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
     }
     .phonepe-tick {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #16a34a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.16);
-      animation: pulseRing 1.2s ease-out infinite;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.35); }
-      70% { box-shadow: 0 0 0 16px rgba(22, 163, 74, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+      width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
+      background: #16a34a; display: flex; align-items: center; justify-content: center;
     }
     .phonepe-tick svg {
-      width: 46px;
-      height: 46px;
-      stroke: #ffffff;
-      stroke-width: 5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      stroke-dasharray: 70;
-      stroke-dashoffset: 70;
-      animation: drawCheck 0.45s ease forwards 0.12s;
+      width: 46px; height: 46px; stroke: #ffffff; stroke-width: 5;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
     }
-    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
-    .success-title {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--green);
-      line-height: 1.45;
-    }
-    .success-meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
+    .success-title { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; color: var(--green); line-height: 1.45; }
+    .success-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
     .success-actions { display: grid; gap: 8px; }
-    .success-btn-primary {
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .success-btn-wa {
-      display: block;
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 12px;
-      background: #25d366;
-      color: #0b2615;
-      font-weight: 800;
-    }
+    .success-btn-primary { border: none; border-radius: 12px; padding: 12px; background: var(--green); color: #fff; font-weight: 800; cursor: pointer; }
+    .success-btn-wa { display: block; text-decoration: none; border-radius: 12px; padding: 12px; background: #25d366; color: #0b2615; font-weight: 800; }
     @media print {
-      header, .toolbar, #productGrid, #checkoutSection, #trackerBox, .cart-bar, .receipt-actions, .success-modal { display: none !important; }
+      header, .toolbar, .add-box, #productGrid, #checkoutSection, #trackerBox, .cart-bar, .receipt-actions, .success-modal { display: none !important; }
       body { background: #fff; padding: 0; }
       .receipt-box { border: none; box-shadow: none; margin: 0; padding: 0; }
     }
@@ -351,6 +327,24 @@
   </header>
 
   <main class="container">
+    <section class="add-box">
+      <h2>➕ नवीन भाजी जोडा (Add Vegetable)</h2>
+      <div class="add-grid">
+        <input id="newVegName" type="text" placeholder="भाजीचे नाव (उदा. दोडका)" />
+        <select id="newVegCat">
+          <option value="पालेभाज्या">पालेभाज्या</option>
+          <option value="फळभाज्या">फळभाज्या</option>
+          <option value="कांदा-बटाटा">कांदा-बटाटा</option>
+          <option value="मसाला/इतर">मसाला/इतर</option>
+        </select>
+        <input id="newVegUnit" type="text" placeholder="युनिट (उदा. 500 ग्रॅम, 1 जुडी)" />
+        <input id="newVegPrice" type="number" min="1" placeholder="दर ₹ (उदा. 35)" />
+        <button type="button" class="add-btn" id="addVegBtn">जोडा</button>
+        <button type="button" class="reset-btn" id="resetVegBtn">मूळ यादी</button>
+      </div>
+      <div class="error" id="addVegMsg" style="color:var(--green);"></div>
+    </section>
+
     <div class="toolbar">
       <input id="searchInput" class="search" type="search" placeholder="भाजी शोधा (उदा. कांदा, कोथिंबीर, टोमॅटो)..." />
       <div class="cats" id="categoryButtons"></div>
@@ -426,9 +420,7 @@
   <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
     <div class="success-card">
       <div class="phonepe-tick" aria-hidden="true">
-        <svg viewBox="0 0 52 52">
-          <polyline points="14 27 23 36 39 17"></polyline>
-        </svg>
+        <svg viewBox="0 0 52 52"><polyline points="14 27 23 36 39 17"></polyline></svg>
       </div>
       <h3 class="success-title" id="successTitle">तुमची ऑर्डर यशस्वीरित्या के. के. भाजीवाला यांच्याकडे प्राप्त झाली.</h3>
       <div class="success-meta" id="successMeta"></div>
@@ -453,27 +445,17 @@
       CURRENCY: "₹"
     };
 
-    const FIREBASE_CONFIG = { const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyC8en_AZmGjiXkq4hKKMh2KcIkx010Pxu8",
-  authDomain: "kk-bhajiwala.firebaseapp.com",
-  databaseURL: "https://kk-bhajiwala-default-rtdb.firebaseio.com",
-  projectId: "kk-bhajiwala"
-};
-    
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT"
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC8en_AZmGjiXkq4hKKMh2KcIkx010Pxu8",
+      authDomain: "kk-bhajiwala.firebaseapp.com",
+      databaseURL: "https://kk-bhajiwala-default-rtdb.firebaseio.com",
+      projectId: "kk-bhajiwala"
     };
 
-    const firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
-    let db = null;
-    if (firebaseReady) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      db = getDatabase(app);
-    }
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(app);
 
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       { id: 1, name: "कोथिंबीर", category: "पालेभाज्या", unit: "1 जुडी", price: 15 },
       { id: 2, name: "पालक", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
       { id: 3, name: "मेथी", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
@@ -513,6 +495,19 @@
       { id: 37, name: "मका कणीस", category: "मसाला/इतर", unit: "2 नग", price: 30 }
     ];
 
+    const STORAGE_KEY = "kk_bhajiwala_products_v1";
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (_) {}
+      return [...DEFAULT_PRODUCTS];
+    }
+    function saveProducts(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    let PRODUCTS = loadProducts();
     const CATEGORIES = ["सर्व", "पालेभाज्या", "फळभाज्या", "कांदा-बटाटा", "मसाला/इतर"];
     let activeCategory = "सर्व";
     const cart = {};
@@ -611,6 +606,42 @@
       barText.textContent = `${count} वस्तू | ${CONFIG.CURRENCY}${total}`;
     }
 
+    document.getElementById("addVegBtn").addEventListener("click", () => {
+      const name = document.getElementById("newVegName").value.trim();
+      const category = document.getElementById("newVegCat").value;
+      const unit = document.getElementById("newVegUnit").value.trim() || "1 नग";
+      const price = Number(document.getElementById("newVegPrice").value);
+      const msg = document.getElementById("addVegMsg");
+
+      if (!name || !price || price <= 0) {
+        msg.style.color = "#b91c1c";
+        msg.textContent = "कृपया भाजीचे नाव आणि योग्य दर (₹) टाका.";
+        return;
+      }
+
+      const nextId = PRODUCTS.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+      PRODUCTS.push({ id: nextId, name, category, unit, price });
+      saveProducts(PRODUCTS);
+
+      document.getElementById("newVegName").value = "";
+      document.getElementById("newVegUnit").value = "";
+      document.getElementById("newVegPrice").value = "";
+      msg.style.color = "var(--green)";
+      msg.textContent = `"${name}" यादीत जोडली गेली.`;
+
+      renderProducts();
+    });
+
+    document.getElementById("resetVegBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      PRODUCTS = [...DEFAULT_PRODUCTS];
+      renderProducts();
+      renderSummary();
+      const msg = document.getElementById("addVegMsg");
+      msg.style.color = "var(--green)";
+      msg.textContent = "मूळ ३७ भाज्यांची यादी रिसेट केली.";
+    });
+
     document.getElementById("gpsBtn").addEventListener("click", () => {
       const status = document.getElementById("gpsStatus");
       if (!navigator.geolocation) {
@@ -701,15 +732,13 @@
       document.getElementById("waOrderLink").href = waUrl;
       document.getElementById("receiptBox").style.display = "block";
 
-      if (firebaseReady && db) {
-        set(ref(db, `orders/${invoiceNo}/info`), {
-          customer: name,
-          phone,
-          address,
-          total,
-          createdAt: Date.now()
-        }).catch(() => {});
-      }
+      set(ref(db, `orders/${invoiceNo}/info`), {
+        customer: name,
+        phone,
+        address,
+        total,
+        createdAt: Date.now()
+      }).catch(() => {});
 
       document.getElementById("successTitle").textContent =
         `तुमची ऑर्डर यशस्वीरित्या ${CONFIG.SHOP_NAME} यांच्याकडे प्राप्त झाली.`;
@@ -719,7 +748,6 @@
       document.getElementById("modalWaLink").href = waUrl;
       document.getElementById("successModal").classList.add("show");
 
-      // पावती तयार झाल्यावर लगेच WhatsApp वर बिल पाठवा
       window.location.href = waUrl;
     });
 
@@ -727,10 +755,6 @@
       const statusEl = document.getElementById("trackerStatus");
       if (!orderId) {
         statusEl.textContent = "कृपया ऑर्डर क्रमांक (उदा. KK-123456) टाका.";
-        return;
-      }
-      if (!firebaseReady || !db) {
-        statusEl.textContent = "Firebase कॉन्फिगरेशन बाकी आहे — FIREBASE_CONFIG मध्ये तुमची माहिती भरा.";
         return;
       }
       statusEl.textContent = `ऑर्डर ${orderId} साठी डिलिव्हरी पार्टनरचे लोकेशन तपासत आहे...`;
@@ -757,10 +781,6 @@
       const statusEl = document.getElementById("trackerStatus");
       if (!orderId) {
         statusEl.textContent = "डिलिव्हरी सुरू करण्यापूर्वी ऑर्डर क्रमांक टाका.";
-        return;
-      }
-      if (!firebaseReady || !db) {
-        statusEl.textContent = "Firebase कॉन्फिगरेशन बाकी आहे — FIREBASE_CONFIG मध्ये तुमची माहिती भरा.";
         return;
       }
       if (!navigator.geolocation) {
