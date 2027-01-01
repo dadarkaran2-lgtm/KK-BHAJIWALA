@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>के. के. भाजीवाला — वारजे गावठाण</title>
+  <title>के. के. भाजीवाला — वारजे गावठाण</title>   <link rel="icon" type="image/png" href="./logo.png" />
+  
   <style>
     :root {
       --green: #1b6b3a;
@@ -32,7 +33,18 @@
       top: 0;
       z-index: 20;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }     
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .shop-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      flex-shrink: 0;
     }
+    
     header h1 { margin: 0; font-size: 1.25rem; }
     header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.96; line-height: 1.4; }
     .quick-actions {
@@ -317,7 +329,11 @@
 <body>
   <header>
     <div class="container" style="padding:0;">
-      <h1 id="shopHeading">🥬 के. के. भाजीवाला</h1>
+            <div class="brand-row">
+        <img src="./logo.png" alt="के. के. भाजीवाला लोगो" class="shop-logo" />
+        <h1 id="shopHeading">🥬 के. के. भाजीवाला</h1>
+            </div>
+      
       <p id="shopSubline">वारजे गावठाण | दुकानदार: श्री कुमार शेलार | फोन: +91 8485860574</p>
       <div class="quick-actions">
         <a class="action-call" href="tel:+918485860574">📞 Direct Call</a>
