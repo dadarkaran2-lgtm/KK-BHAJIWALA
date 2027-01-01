@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>के. के. भाजीवाला — वारजे गावठाण</title>   <link rel="icon" type="image/png" href="./logo.png" />
-  
+  <title>के. के. भाजीवाला — वारजे गावठाण</title>
+  <link rel="icon" type="image/png" href="./logo.png?v=2" />
+  <link rel="apple-touch-icon" href="./logo.png?v=2" />
   <style>
     :root {
       --green: #1b6b3a;
@@ -23,7 +24,7 @@
       font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 96px;
+      padding-bottom: 110px;
     }
     header {
       background: var(--green);
@@ -33,7 +34,7 @@
       top: 0;
       z-index: 20;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }     
+    }
     .brand-row { display: flex; align-items: center; gap: 10px; }
     .shop-logo {
       width: 48px;
@@ -44,7 +45,6 @@
       background: #ffffff;
       flex-shrink: 0;
     }
-    
     header h1 { margin: 0; font-size: 1.25rem; }
     header p { margin: 5px 0 0; font-size: 0.88rem; opacity: 0.96; line-height: 1.4; }
     .quick-actions {
@@ -67,8 +67,18 @@
     .action-call { background: #ffffff; color: var(--green); }
     .action-wa { background: #25d366; color: #0b2615; }
     .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, select, textarea, button { font-family: inherit; font-size: 0.95rem; }
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
     .search {
       flex: 1 1 220px;
       padding: 10px 12px;
@@ -87,264 +97,148 @@
       font-weight: 600;
     }
     .cat-btn.active { background: var(--green); color: #fff; }
-    .add-box, .checkout, .receipt-box, .tracker-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .add-box h2, .checkout h2, .receipt-box h2, .tracker-box h2 { margin: 0 0 12px; font-size: 1.12rem; }
-    .add-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-    }
-    .add-grid input, .add-grid select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-    }
-    .add-btn {
-      background: var(--green);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .reset-btn {
-      background: #fff;
-      color: #b91c1c;
-      border: 1px solid #b91c1c;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 12px;
     }
-    .card {
+    .prod {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .badge {
       display: inline-block;
       background: var(--green-light);
       color: var(--green);
       font-size: 0.78rem;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .title { font-size: 1.05rem; font-weight: 700; margin: 6px 0 2px; }
-    .unit { color: var(--muted); font-size: 0.85rem; }
     .price { font-size: 1.1rem; font-weight: 800; color: var(--green); }
-    .qty-row { display: flex; align-items: center; gap: 8px; }
+    .qty-row { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 34px; height: 34px;
-      border-radius: 8px;
       border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
-    .shop-meta {
-      background: var(--green-light);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-    }
-    .gps-box {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      background: var(--green-light);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
-    }
-    .gps-btn {
-      background: #fff;
-      color: var(--green);
-      border: 1px solid var(--green);
-      padding: 7px 12px;
       border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      font-size: 0.95rem;
-    }
-    .total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
+      background: #fff;
       font-weight: 800;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
+      cursor: pointer;
+    }
+    .add-btn, .reset-btn, .btn-primary, .btn-secondary, .btn-danger {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn, .btn-primary { background: var(--green); color: #fff; }
+    .reset-btn, .btn-secondary { background: #eef2ef; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
       margin-top: 8px;
     }
-    .order-btn {
+    .add-grid input, .add-grid select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: block; }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi {
+      background: var(--green-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--green); margin-top: 2px; }
+    table {
       width: 100%;
-      margin-top: 12px;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .error { color: #b91c1c; font-weight: 600; margin-top: 8px; font-size: 0.9rem; }
-    .receipt-paper {
-      border: 1px dashed #334139;
-      border-radius: 10px;
-      padding: 14px;
-      background: #fcfffd;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      line-height: 1.45;
-    }
-    .receipt-actions, .tracker-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    .btn-print, .btn-copy, .btn-map, .btn-wa, .btn-stop {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
+      border-collapse: collapse;
+      margin-top: 8px;
       font-size: 0.9rem;
     }
-    .btn-print { background: var(--green); color: #fff; }
-    .btn-copy { background: var(--blue); color: #fff; }
-    .btn-wa { background: #25d366; color: #0b2615; }
-    .btn-map { background: var(--green-light); color: var(--green); border: 1px solid var(--green); }
-    .btn-stop { background: #dc2626; color: #fff; }
-    .tracker-status {
-      font-size: 0.92rem;
-      color: var(--text);
-      background: var(--green-light);
-      padding: 10px 12px;
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 6px;
+      text-align: left;
+    }
+    .order-card {
+      border: 1px solid var(--border);
       border-radius: 10px;
-      margin-top: 10px;
-      line-height: 1.5;
+      padding: 10px;
+      margin-top: 8px;
+      background: #fafcfb;
     }
     .cart-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: var(--green);
-      color: #fff;
-      padding: 12px 16px;
+      background: #fff;
+      border-top: 2px solid var(--green);
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       z-index: 30;
     }
-    .cart-bar a {
-      background: #fff;
-      color: var(--green);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-    .success-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 18, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .success-modal.show { display: flex; }
-    .success-card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 26px 20px;
+    .error { color: #b91c1c; font-size: 0.88rem; margin-top: 6px; }
+    .ok { color: var(--green); font-size: 0.88rem; margin-top: 6px; font-weight: 700; }
+    .admin-footer-link {
       text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-    .phonepe-tick {
-      width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
-      background: #16a34a; display: flex; align-items: center; justify-content: center;
+    .admin-footer-link button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
     }
-    .phonepe-tick svg {
-      width: 46px; height: 46px; stroke: #ffffff; stroke-width: 5;
-      stroke-linecap: round; stroke-linejoin: round; fill: none;
-    }
-    .success-title { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; color: var(--green); line-height: 1.45; }
-    .success-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
-    .success-actions { display: grid; gap: 8px; }
-    .success-btn-primary { border: none; border-radius: 12px; padding: 12px; background: var(--green); color: #fff; font-weight: 800; cursor: pointer; }
-    .success-btn-wa { display: block; text-decoration: none; border-radius: 12px; padding: 12px; background: #25d366; color: #0b2615; font-weight: 800; }
-    @media print {
-      header, .toolbar, .add-box, #productGrid, #checkoutSection, #trackerBox, .cart-bar, .receipt-actions, .success-modal { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .receipt-box { border: none; box-shadow: none; margin: 0; padding: 0; }
+    .prod-admin-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container" style="padding:0;">
-            <div class="brand-row">
-        <img src="./logo.png" alt="के. के. भाजीवाला लोगो" class="shop-logo" />
+      <div class="brand-row">
+        <img src="./logo.png?v=2" alt="के. के. भाजीवाला लोगो" class="shop-logo" />
         <h1 id="shopHeading">🥬 के. के. भाजीवाला</h1>
-            </div>
-      
-      <p id="shopSubline">वारजे गावठाण | दुकानदार: श्री कुमार शेलार | फोन: +91 8806040282</p>
+      </div>
+      <p id="shopSubline">वारजे गावठाण | दुकानदार: श्री कुमार शेलार | फोन: +91 8485860574</p>
       <div class="quick-actions">
-        <a class="action-call" href="tel:+918806040282">📞 Direct Call</a>
-        <a class="action-wa" href="https://wa.me/918806040282" target="_blank" rel="noopener noreferrer">💬 WhatsApp Chat</a>
+        <a class="action-call" href="tel:+918485860574">📞 Direct Call</a>
+        <a class="action-wa" href="https://wa.me/918485860574" target="_blank" rel="noopener noreferrer">💬 WhatsApp Chat</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="add-box">
-      <h2>➕ नवीन भाजी जोडा (Add Vegetable)</h2>
+    <section class="card admin-only" id="addVegSection">
+      <h2 style="margin:0;">➕ नवीन भाजी जोडा / दर ठरवा (Admin Only)</h2>
       <div class="add-grid">
         <input id="newVegName" type="text" placeholder="भाजीचे नाव (उदा. दोडका)" />
         <select id="newVegCat">
@@ -355,201 +249,173 @@
         </select>
         <input id="newVegUnit" type="text" placeholder="युनिट (उदा. 500 ग्रॅम, 1 जुडी)" />
         <input id="newVegPrice" type="number" min="1" placeholder="दर ₹ (उदा. 35)" />
-        <button type="button" class="add-btn" id="addVegBtn">जोडा</button>
+        <button type="button" class="add-btn" id="addVegBtn">जोडा व सिंक करा</button>
         <button type="button" class="reset-btn" id="resetVegBtn">मूळ यादी</button>
       </div>
-      <div class="error" id="addVegMsg" style="color:var(--green);"></div>
+      <div id="addVegMsg"></div>
+    </section>
+
+    <section class="card admin-only" id="adminPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;">📊 अ‍ॅडमिन रिपोर्ट — ऑर्डर्स, शॉर्टलिस्ट व टॅली</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="cat-btn active" id="rangeTodayBtn">आजचा हिशोब</button>
+          <button type="button" class="cat-btn" id="rangeAllBtn">आतापर्यंतचा हिशोब</button>
+          <button type="button" class="btn-secondary" id="exportCsvBtn">CSV डाउनलोड</button>
+          <button type="button" class="reset-btn" id="adminLogoutBtn">लॉगआउट</button>
+        </div>
+      </div>
+
+      <div class="admin-kpi-grid" id="adminKpis"></div>
+
+      <h3 style="margin:14px 0 4px;">कॅटेगरीनुसार शॉर्टलिस्ट</h3>
+      <table>
+        <thead>
+          <tr><th>कॅटेगरी</th><th>ऑर्डर्स</th><th>एकूण रक्कम</th></tr>
+        </thead>
+        <tbody id="catShortlistBody"></tbody>
+      </table>
+
+      <h3 style="margin:14px 0 4px;">कोणत्या भाज्या किती गेल्या (माल हिशोब)</h3>
+      <table>
+        <thead>
+          <tr><th>भाजी</th><th>कॅटेगरी</th><th>युनिट</th><th>प्रमाण</th><th>एकूण किंमत</th></tr>
+        </thead>
+        <tbody id="vegShortlistBody"></tbody>
+      </table>
+
+      <h3 style="margin:14px 0 4px;">सर्व ऑनलाइन ऑर्डर्स</h3>
+      <div id="adminOrdersList"></div>
     </section>
 
     <div class="toolbar">
-      <input id="searchInput" class="search" type="search" placeholder="भाजी शोधा (उदा. कांदा, कोथिंबीर, टोमॅटो)..." />
+      <input id="searchInput" class="search" type="search" placeholder="भाजी शोधा (उदा. कांदा, कोथिंबीर)..." />
       <div class="cats" id="categoryButtons"></div>
     </div>
 
     <section class="grid" id="productGrid"></section>
 
-    <section class="checkout" id="checkoutSection">
-      <h2>ऑर्डर व डिलिव्हरी माहिती</h2>
-      <div class="shop-meta" id="shopMetaBox"></div>
+    <section class="card" id="checkoutSection">
+      <h2 style="margin:0 0 8px;">ऑर्डर व डिलिव्हरी माहिती</h2>
       <div id="cartSummary">कार्ट रिकामी आहे — वरून भाज्या निवडा.</div>
-      <div class="total">
-        <span>एकूण बिल</span>
-        <span id="totalAmount">₹0</span>
+      <div class="add-grid" style="margin-top:10px;">
+        <input id="custName" type="text" placeholder="तुमचे नाव *" />
+        <input id="custPhone" type="tel" placeholder="मोबाईल नंबर *" />
+        <input id="custAddress" type="text" placeholder="वारजे गावठाण / पत्ता *" />
       </div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-
-      <div class="field">
-        <label for="custName">ग्राहकाचे नाव *</label>
-        <input id="custName" type="text" placeholder="तुमचे पूर्ण नाव" required />
-      </div>
-      <div class="field">
-        <label for="custPhone">फोन नंबर *</label>
-        <input id="custPhone" type="tel" placeholder="10 अंकी मोबाईल नंबर" required />
-      </div>
-      <div class="field">
-        <label for="custAddress">करंट ॲड्रेस (डिलिव्हरीसाठी सध्याचा पत्ता) *</label>
-        <textarea id="custAddress" rows="3" placeholder="वारजे गावठाण, घर/फ्लॅट नं., बिल्डिंग/सोसायटी, गल्ली, जवळची खूण" required></textarea>
-      </div>
-
-      <div class="gps-box">
-        <button type="button" class="gps-btn" id="gpsBtn">📍 सध्याचे GPS लोकेशन घ्या</button>
-        <span id="gpsStatus">GPS लोकेशन घेतलेले नाही (ऐच्छिक)</span>
-      </div>
-
-      <button type="button" class="order-btn" id="sendOrderBtn">🧾 पावती तयार करा व WhatsApp वर पाठवा</button>
-      <div class="error" id="errorMsg"></div>
-    </section>
-
-    <section class="receipt-box" id="receiptBox" style="display:none;">
-      <h2>प्रिंटेड ऑर्डर पावती (Receipt)</h2>
-      <div class="receipt-paper" id="receiptPaper"></div>
-      <div class="receipt-actions">
-        <button type="button" class="btn-print" id="printReceiptBtn">🖨️ पावती प्रिंट / PDF</button>
-        <a class="btn-wa" id="waOrderLink" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp वर पाठवा</a>
-        <button type="button" class="btn-copy" id="copyReceiptBtn">📋 पावती कॉपी करा</button>
-        <a class="btn-map" id="mapActionLink" href="#" target="_blank" rel="noopener noreferrer">🗺️ Location नकाशा</a>
-        <a class="btn-map" href="tel:+918485860574">📞 Call करा</a>
+      <div id="checkoutMsg"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="placeOrderBtn">ऑर्डर करा व WhatsApp इनव्हॉइस पाठवा</button>
       </div>
     </section>
 
-    <section class="tracker-box" id="trackerBox">
-      <h2>🛵 डिलिव्हरी पार्टनर लाईव्ह लोकेशन (Firebase)</h2>
-      <div class="field" style="margin-bottom:8px;">
-        <label for="trackOrderId">ऑर्डर / पावती क्रमांक (उदा. KK-123456)</label>
-        <input id="trackOrderId" type="text" placeholder="KK-XXXXXX टाका" />
+    <section class="card" id="trackerSection">
+      <h2 style="margin:0 0 6px;">📍 लाईव्ह डिलिव्हरी ट्रॅकिंग</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="trackOrderIdInput" class="search" type="text" placeholder="ऑर्डर आयडी टाका (उदा. ORD-173...)" />
+        <button type="button" class="btn-secondary" id="trackBtn">ट्रॅक करा</button>
       </div>
-      <div class="tracker-controls">
-        <button type="button" class="btn-print" id="startLiveBtn">📡 डिलिव्हरी सुरू करा (Live GPS)</button>
-        <button type="button" class="btn-stop" id="stopLiveBtn">⏹️ डिलिव्हरी थांबवा</button>
-        <button type="button" class="btn-copy" id="partnerLocationBtn">📍 डिलिव्हरी पार्टनरचा लाईव्ह लोकेशन पहा</button>
-      </div>
-      <div class="tracker-status" id="trackerStatus">ऑर्डर क्रमांक टाकून लाईव्ह शेअर सुरू करा किंवा डिलिव्हरी पार्टनरचा लाईव्ह लोकेशन पहा.</div>
+      <div id="trackerStatus" style="margin-top:8px;"></div>
     </section>
+
+    <div class="admin-footer-link">
+      <button type="button" id="adminLoginBtn">अ‍ॅडमिन लॉगिन</button>
+    </div>
   </main>
 
   <div class="cart-bar">
-    <span id="barText">० वस्तू | ₹0</span>
-    <a href="#checkoutSection">ऑर्डर पूर्ण करा</a>
-  </div>
-
-  <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-    <div class="success-card">
-      <div class="phonepe-tick" aria-hidden="true">
-        <svg viewBox="0 0 52 52"><polyline points="14 27 23 36 39 17"></polyline></svg>
-      </div>
-      <h3 class="success-title" id="successTitle">तुमची ऑर्डर यशस्वीरित्या के. के. भाजीवाला यांच्याकडे प्राप्त झाली.</h3>
-      <div class="success-meta" id="successMeta"></div>
-      <div class="success-actions">
-        <button type="button" class="success-btn-primary" id="closeSuccessBtn">पावती पहा</button>
-        <a class="success-btn-wa" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer">WhatsApp वर कन्फर्मेशन पाठवा</a>
-      </div>
+    <div>
+      <strong id="barCount">0 आयटम</strong> | <span id="barTotal">₹0</span>
     </div>
+    <a href="#checkoutSection" class="btn-primary" style="text-decoration:none;">पुढे चला</a>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getDatabase, ref, set, update, remove, onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const CONFIG = {
-      SHOP_NAME: "के. के. भाजीवाला",
-      OWNER_NAME: "श्री कुमार शेलार",
-      AREA: "वारजे गावठाण",
-      ADMIN_PHONE: "8806040282",
-      ADMIN_WHATSAPP: "918806040282",
-      SHOP_MAP_QUERY: "Warje Gavthan, Pune",
-      CURRENCY: "₹"
-    };
+    const SHOP_PHONE = "918485860574";
+    const ADMIN_PIN = "1234"; // तुमचा सुरक्षित PIN बदला
+    const ADMIN_KEY = "kk_bhajiwala_admin_auth_v1";
+    const VEG_LOCAL_KEY = "kk_bhajiwala_vegs_v1";
 
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyC8en_AZmGjiXkq4hKKMh2KcIkx010Pxu8",
-      authDomain: "kk-bhajiwala.firebaseapp.com",
-      databaseURL: "https://kk-bhajiwala-default-rtdb.firebaseio.com",
-      projectId: "kk-bhajiwala"
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getDatabase(app);
-
-    const DEFAULT_PRODUCTS = [
-      { id: 1, name: "कोथिंबीर", category: "पालेभाज्या", unit: "1 जुडी", price: 15 },
-      { id: 2, name: "पालक", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 3, name: "मेथी", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 4, name: "शेपू", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 5, name: "पुदिना", category: "पालेभाज्या", unit: "1 जुडी", price: 10 },
-      { id: 6, name: "कांद्याची पात", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 7, name: "चवळीची भाजी", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 8, name: "लाल माठ", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
-      { id: 9, name: "कढीपत्ता", category: "पालेभाज्या", unit: "1 जुडी", price: 10 },
-      { id: 10, name: "कांदा", category: "कांदा-बटाटा", unit: "1 किलो", price: 35 },
-      { id: 11, name: "बटाटा", category: "कांदा-बटाटा", unit: "1 किलो", price: 30 },
-      { id: 12, name: "लसूण", category: "कांदा-बटाटा", unit: "250 ग्रॅम", price: 60 },
-      { id: 13, name: "आले", category: "कांदा-बटाटा", unit: "250 ग्रॅम", price: 35 },
-      { id: 14, name: "गाजर", category: "कांदा-बटाटा", unit: "500 ग्रॅम", price: 25 },
-      { id: 15, name: "बीट", category: "कांदा-बटाटा", unit: "500 ग्रॅम", price: 25 },
-      { id: 16, name: "मुळा", category: "कांदा-बटाटा", unit: "1 जुडी", price: 20 },
-      { id: 17, name: "रताळे", category: "कांदा-बटाटा", unit: "500 ग्रॅम", price: 30 },
-      { id: 18, name: "टोमॅटो", category: "फळभाज्या", unit: "1 किलो", price: 40 },
-      { id: 19, name: "भेंडी", category: "फळभाज्या", unit: "500 ग्रॅम", price: 30 },
-      { id: 20, name: "वांगी", category: "फळभाज्या", unit: "500 ग्रॅम", price: 35 },
-      { id: 21, name: "गवार", category: "फळभाज्या", unit: "250 ग्रॅम", price: 30 },
-      { id: 22, name: "फरसबी", category: "फळभाज्या", unit: "250 ग्रॅम", price: 25 },
-      { id: 23, name: "तोंडली", category: "फळभाज्या", unit: "250 ग्रॅम", price: 25 },
-      { id: 24, name: "दुधी भोपळा", category: "फळभाज्या", unit: "1 नग", price: 30 },
-      { id: 25, name: "दोडका", category: "फळभाज्या", unit: "500 ग्रॅम", price: 35 },
-      { id: 26, name: "कारले", category: "फळभाज्या", unit: "500 ग्रॅम", price: 30 },
-      { id: 27, name: "पत्ता कोबी", category: "फळभाज्या", unit: "1 नग", price: 25 },
-      { id: 28, name: "फ्लॉवर", category: "फळभाज्या", unit: "1 नग", price: 35 },
-      { id: 29, name: "शिमला मिरची", category: "फळभाज्या", unit: "250 ग्रॅम", price: 25 },
-      { id: 30, name: "शेवग्याच्या शेंगा", category: "फळभाज्या", unit: "250 ग्रॅम", price: 30 },
-      { id: 31, name: "मटार (ताजे)", category: "फळभाज्या", unit: "500 ग्रॅम", price: 50 },
-      { id: 32, name: "काकडी", category: "फळभाज्या", unit: "500 ग्रॅम", price: 25 },
-      { id: 33, name: "पावटा / वाल", category: "फळभाज्या", unit: "250 ग्रॅम", price: 30 },
-      { id: 34, name: "हिरवी मिरची", category: "मसाला/इतर", unit: "250 ग्रॅम", price: 25 },
-      { id: 35, name: "लिंबू", category: "मसाला/इतर", unit: "4 नग", price: 20 },
-      { id: 36, name: "ओले खोबरे / नारळ", category: "मसाला/इतर", unit: "1 नग", price: 35 },
-      { id: 37, name: "मका कणीस", category: "मसाला/इतर", unit: "2 नग", price: 30 }
+    const DEFAULT_VEGS = [
+      { id: "v1", name: "कांदा", category: "कांदा-बटाटा", unit: "1 किलो", price: 35 },
+      { id: "v2", name: "बटाटा", category: "कांदा-बटाटा", unit: "1 किलो", price: 30 },
+      { id: "v3", name: "टोमॅटो", category: "फळभाज्या", unit: "500 ग्रॅम", price: 25 },
+      { id: "v4", name: "कोथिंबीर", category: "पालेभाज्या", unit: "1 जुडी", price: 15 },
+      { id: "v5", name: "मेथी", category: "पालेभाज्या", unit: "1 जुडी", price: 20 },
+      { id: "v6", name: "हिरवी मिरची / लसूण", category: "मसाला/इतर", unit: "250 ग्रॅम", price: 30 }
     ];
 
-    const STORAGE_KEY = "kk_bhajiwala_products_v1";
-    function loadProducts() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(saved) && saved.length) return saved;
-      } catch (_) {}
-      return [...DEFAULT_PRODUCTS];
-    }
-    function saveProducts(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    const firebaseReady = !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (firebaseReady) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getDatabase(app);
     }
 
-    let PRODUCTS = loadProducts();
-    const CATEGORIES = ["सर्व", "पालेभाज्या", "फळभाज्या", "कांदा-बटाटा", "मसाला/इतर"];
-    let activeCategory = "सर्व";
-    const cart = {};
-    let gpsData = { coords: null, reverseAddress: "" };
-    let lastReceiptText = "";
-    let watchId = null;
-
-    function applyShopInfo() {
-      document.title = `${CONFIG.SHOP_NAME} — ${CONFIG.AREA}`;
-      document.getElementById("shopHeading").textContent = `🥬 ${CONFIG.SHOP_NAME}`;
-      document.getElementById("shopSubline").textContent =
-        `${CONFIG.AREA} | दुकानदार: ${CONFIG.OWNER_NAME} | फोन: +91 ${CONFIG.ADMIN_PHONE}`;
-      document.getElementById("shopMetaBox").innerHTML =
-        `<strong>दुकान:</strong> ${CONFIG.SHOP_NAME} (${CONFIG.AREA})<br>` +
-        `<strong>दुकानदार:</strong> ${CONFIG.OWNER_NAME}<br>` +
-        `<strong>संपर्क / WhatsApp:</strong> +91 ${CONFIG.ADMIN_PHONE}`;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "0") {
+      localStorage.removeItem(ADMIN_KEY);
     }
+    let isAdmin = localStorage.getItem(ADMIN_KEY) === "1";
+    let currentRange = "today";
+    let latestOrdersObj = {};
+
+    function applyAdminUI() {
+      document.body.classList.toggle("is-admin", isAdmin);
+      renderProducts();
+      if (isAdmin) {
+        renderAdminReports(latestOrdersObj);
+      }
+    }
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const pin = prompt("अ‍ॅडमिन PIN टाका:");
+      if (pin === ADMIN_PIN) {
+        localStorage.setItem(ADMIN_KEY, "1");
+        isAdmin = true;
+        applyAdminUI();
+        alert("अ‍ॅडमिन मोड सुरू झाला.");
+      } else if (pin !== null) {
+        alert("चुकीचा PIN.");
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(ADMIN_KEY);
+      isAdmin = false;
+      applyAdminUI();
+    });
+
+    let products = JSON.parse(localStorage.getItem(VEG_LOCAL_KEY) || "null") || [...DEFAULT_VEGS];
+    let cart = {};
+    let selectedCategory = "सर्व";
+    let searchQuery = "";
+
+    const categories = ["सर्व", "पालेभाज्या", "फळभाज्या", "कांदा-बटाटा", "मसाला/इतर"];
 
     function renderCategories() {
       const box = document.getElementById("categoryButtons");
-      box.innerHTML = CATEGORIES.map(cat =>
-        `<button type="button" class="cat-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      box.innerHTML = categories.map(cat =>
+        `<button type="button" class="cat-btn ${cat === selectedCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
       ).join("");
       box.querySelectorAll(".cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
+          selectedCategory = btn.dataset.cat;
           renderCategories();
           renderProducts();
         });
@@ -557,314 +423,407 @@
     }
 
     function renderProducts() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "सर्व" || p.category === activeCategory;
-        const matchQuery = !query || p.name.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p => {
+        const matchCat = selectedCategory === "सर्व" || p.category === selectedCategory;
+        const matchQ = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchQ;
       });
 
-      const grid = document.getElementById("productGrid");
       grid.innerHTML = filtered.map(p => {
         const qty = cart[p.id] || 0;
+        const adminControls = isAdmin ? `
+          <div class="prod-admin-actions">
+            <button type="button" class="btn-secondary" data-edit-price="${p.id}">दर बदला</button>
+            <button type="button" class="btn-danger" data-del-veg="${p.id}">हटवा</button>
+          </div>
+        ` : "";
         return `
-          <div class="card">
+          <div class="prod">
             <div>
               <span class="badge">${p.category}</span>
-              <div class="title">${p.name}</div>
-              <div class="unit">${p.unit}</div>
-              <div class="price">${CONFIG.CURRENCY}${p.price}</div>
+              <h3 style="margin:6px 0 2px;">${p.name}</h3>
+              <div style="color:var(--muted);font-size:0.88rem;">${p.unit}</div>
             </div>
-            <div class="qty-row">
-              <button type="button" class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-              <span class="qty-val">${qty}</span>
-              <button type="button" class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            <div>
+              <div class="price">₹${p.price}</div>
+              <div class="qty-row" style="margin-top:8px;">
+                <button type="button" class="qty-btn" data-dec="${p.id}">-</button>
+                <strong>${qty}</strong>
+                <button type="button" class="qty-btn" data-inc="${p.id}">+</button>
+              </div>
+              ${adminControls}
             </div>
           </div>
         `;
       }).join("");
-    }
 
-    window.changeQty = function(id, delta) {
-      const next = Math.max(0, (cart[id] || 0) + delta);
-      if (next === 0) delete cart[id];
-      else cart[id] = next;
-      renderProducts();
-      renderSummary();
-    };
+      grid.querySelectorAll("[data-inc]").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.inc;
+          cart[id] = (cart[id] || 0) + 1;
+          renderProducts();
+          renderCart();
+        });
+      });
+      grid.querySelectorAll("[data-dec]").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.dec;
+          const next = (cart[id] || 0) - 1;
+          if (next <= 0) delete cart[id];
+          else cart[id] = next;
+          renderProducts();
+          renderCart();
+        });
+      });
+      grid.querySelectorAll("[data-edit-price]").forEach(b => {
+        b.addEventListener("click", async () => {
+          const id = b.dataset.editPrice;
+          const item = products.find(x => x.id === id);
+          if (!item) return;
+          const nextPrice = Number(prompt(`${item.name} साठी नवीन दर (₹) टाका:`, item.price));
+          if (!nextPrice || nextPrice <= 0) return;
+          item.price = nextPrice;
+          localStorage.setItem(VEG_LOCAL_KEY, JSON.stringify(products));
+          if (db) await update(ref(db, `products/${id}`), { price: nextPrice });
+          renderProducts();
+        });
+      });
+      grid.querySelectorAll("[data-del-veg]").forEach(b => {
+        b.addEventListener("click", async () => {
+          const id = b.dataset.delVeg;
+          products = products.filter(x => x.id !== id);
+          delete cart[id];
+          localStorage.setItem(VEG_LOCAL_KEY, JSON.stringify(products));
+          if (db) await remove(ref(db, `products/${id}`));
+          renderProducts();
+          renderCart();
+        });
+      });
+    }
 
     function getCartItems() {
-      return PRODUCTS
-        .filter(p => cart[p.id])
-        .map(p => ({ ...p, qty: cart[p.id], subtotal: p.price * cart[p.id] }));
+      return Object.entries(cart).map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        if (!p) return null;
+        return {
+          id: p.id,
+          name: p.name,
+          category: p.category,
+          unit: p.unit,
+          price: Number(p.price),
+          qty: Number(qty),
+          lineTotal: Number(p.price) * Number(qty)
+        };
+      }).filter(Boolean);
     }
 
-    function renderSummary() {
+    function renderCart() {
       const items = getCartItems();
-      const summary = document.getElementById("cartSummary");
-      const totalEl = document.getElementById("totalAmount");
-      const barText = document.getElementById("barText");
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+      document.getElementById("barCount").textContent = `${count} आयटम`;
+      document.getElementById("barTotal").textContent = `₹${total}`;
 
+      const summary = document.getElementById("cartSummary");
       if (!items.length) {
-        summary.innerHTML = "कार्ट रिकामी आहे — वरून भाज्या निवडा.";
-        totalEl.textContent = `${CONFIG.CURRENCY}0`;
-        barText.textContent = `० वस्तू | ${CONFIG.CURRENCY}0`;
+        summary.textContent = "कार्ट रिकामी आहे — वरून भाज्या निवडा.";
         return;
       }
-
-      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
-      const count = items.reduce((sum, i) => sum + i.qty, 0);
-
       summary.innerHTML = items.map(i =>
-        `<div class="summary-line"><span>${i.name} (${i.qty} × ${i.unit})</span><strong>${CONFIG.CURRENCY}${i.subtotal}</strong></div>`
-      ).join("");
-      totalEl.textContent = `${CONFIG.CURRENCY}${total}`;
-      barText.textContent = `${count} वस्तू | ${CONFIG.CURRENCY}${total}`;
+        `<div>${i.name} (${i.unit}) × ${i.qty} = <b>₹${i.lineTotal}</b></div>`
+      ).join("") + `<div style="margin-top:6px;font-size:1.05rem;"><b>एकूण रक्कम: ₹${total}</b></div>`;
     }
 
-    document.getElementById("addVegBtn").addEventListener("click", () => {
+    document.getElementById("addVegBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("addVegMsg");
       const name = document.getElementById("newVegName").value.trim();
       const category = document.getElementById("newVegCat").value;
-      const unit = document.getElementById("newVegUnit").value.trim() || "1 नग";
+      const unit = document.getElementById("newVegUnit").value.trim() || "500 ग्रॅम";
       const price = Number(document.getElementById("newVegPrice").value);
-      const msg = document.getElementById("addVegMsg");
 
       if (!name || !price || price <= 0) {
-        msg.style.color = "#b91c1c";
-        msg.textContent = "कृपया भाजीचे नाव आणि योग्य दर (₹) टाका.";
+        msg.className = "error";
+        msg.textContent = "कृपया भाजीचे नाव आणि वैध दर टाका.";
         return;
       }
 
-      const nextId = PRODUCTS.reduce((m, p) => Math.max(m, p.id), 0) + 1;
-      PRODUCTS.push({ id: nextId, name, category, unit, price });
-      saveProducts(PRODUCTS);
+      const newItem = { id: "v_" + Date.now(), name, category, unit, price };
+      products = [newItem, ...products];
+      localStorage.setItem(VEG_LOCAL_KEY, JSON.stringify(products));
+
+      if (db) {
+        await set(ref(db, `products/${newItem.id}`), newItem);
+      }
 
       document.getElementById("newVegName").value = "";
-      document.getElementById("newVegUnit").value = "";
       document.getElementById("newVegPrice").value = "";
-      msg.style.color = "var(--green)";
-      msg.textContent = `"${name}" यादीत जोडली गेली.`;
-
+      msg.className = "ok";
+      msg.textContent = `"${name}" (₹${price}) जोडली गेली.`;
       renderProducts();
     });
 
     document.getElementById("resetVegBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      PRODUCTS = [...DEFAULT_PRODUCTS];
+      products = [...DEFAULT_VEGS];
+      localStorage.setItem(VEG_LOCAL_KEY, JSON.stringify(products));
       renderProducts();
-      renderSummary();
-      const msg = document.getElementById("addVegMsg");
-      msg.style.color = "var(--green)";
-      msg.textContent = "मूळ ३७ भाज्यांची यादी रिसेट केली.";
     });
 
-    document.getElementById("gpsBtn").addEventListener("click", () => {
-      const status = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) {
-        status.textContent = "या ब्राउझरमध्ये GPS उपलब्ध नाही.";
-        return;
-      }
-      status.textContent = "GPS लोकेशन घेत आहे...";
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          gpsData.coords = { lat, lng };
-          try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=mr`);
-            const data = await res.json();
-            gpsData.reverseAddress = data.display_name || "";
-          } catch (_) {
-            gpsData.reverseAddress = "";
-          }
-          status.textContent = `GPS जोडले (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-        },
-        () => {
-          status.textContent = "लोकेशन परवानगी मिळाली नाही — करंट ॲड्रेस वापरून ऑर्डर पाठवता येईल.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    });
-
-    document.getElementById("sendOrderBtn").addEventListener("click", () => {
-      const errorEl = document.getElementById("errorMsg");
-      errorEl.textContent = "";
-
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
+    document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("checkoutMsg");
+      const customerName = document.getElementById("custName").value.trim();
+      const customerPhone = document.getElementById("custPhone").value.trim();
+      const customerAddress = document.getElementById("custAddress").value.trim();
       const items = getCartItems();
 
       if (!items.length) {
-        errorEl.textContent = "कृपया आधी किमान एक भाजी निवडा.";
+        msg.className = "error";
+        msg.textContent = "आधी कार्टमध्ये भाज्या निवडा.";
         return;
       }
-      if (!name || !phone || !address) {
-        errorEl.textContent = "कृपया नाव, फोन नंबर आणि करंट ॲड्रेस भरा.";
+      if (!customerName || !customerPhone || !customerAddress) {
+        msg.className = "error";
+        msg.textContent = "कृपया नाव, मोबाईल आणि पत्ता भरा.";
         return;
       }
 
-      const invoiceNo = "KK-" + Date.now().toString().slice(-6);
-      const dateStr = new Date().toLocaleString("mr-IN");
-      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
-      const cleanPhone = phone.replace(/\D/g, "").slice(-10);
-      const mapLink = gpsData.coords
-        ? `https://maps.google.com/?q=${gpsData.coords.lat},${gpsData.coords.lng}`
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address + ", " + CONFIG.SHOP_MAP_QUERY)}`;
-      const partnerTrackUrl = `${window.location.origin}${window.location.pathname}?partnerTrack=${encodeURIComponent(invoiceNo)}`;
-
-      const lines = items.map(i => `• ${i.name} (${i.qty} × ${i.unit}) = ${CONFIG.CURRENCY}${i.subtotal}`);
-      const receipt = [
-        "================================",
-        `   ${CONFIG.SHOP_NAME} (${CONFIG.AREA})`,
-        "      डिजिटल ऑर्डर पावती",
-        "================================",
-        `पावती क्र.: ${invoiceNo}`,
-        `दिनांक/वेळ: ${dateStr}`,
-        `दुकानदार: ${CONFIG.OWNER_NAME}`,
-        `दुकान फोन: +91 ${CONFIG.ADMIN_PHONE}`,
-        "--------------------------------",
-        `ग्राहक: ${name}`,
-        `फोन: ${phone}`,
-        `करंट ॲड्रेस: ${address}`,
-        gpsData.reverseAddress ? `GPS पत्ता: ${gpsData.reverseAddress}` : "",
-        `Location: ${mapLink}`,
-        `Delivery Partner Track: ${partnerTrackUrl}`,
-        cleanPhone ? `Customer Call: tel:+91${cleanPhone}` : "",
-        "--------------------------------",
-        "भाज्यांची यादी:",
-        ...lines,
-        "--------------------------------",
-        `एकूण बिल: ${CONFIG.CURRENCY}${total}`,
-        "================================"
-      ].filter(Boolean).join("\n");
-
-      const waUrl = `https://wa.me/${CONFIG.ADMIN_WHATSAPP}?text=${encodeURIComponent(receipt)}`;
-
-      lastReceiptText = receipt;
-      document.getElementById("trackOrderId").value = invoiceNo;
-      document.getElementById("receiptPaper").textContent = receipt;
-      document.getElementById("mapActionLink").href = mapLink;
-      document.getElementById("waOrderLink").href = waUrl;
-      document.getElementById("receiptBox").style.display = "block";
-
-      set(ref(db, `orders/${invoiceNo}/info`), {
-        customer: name,
-        phone,
-        address,
+      const orderId = "ORD-" + Date.now();
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+      const orderPayload = {
+        orderId,
+        createdAt: Date.now(),
+        customerName,
+        customerPhone,
+        customerAddress,
+        items,
         total,
-        createdAt: Date.now()
-      }).catch(() => {});
+        status: "नवीन ऑर्डर"
+      };
 
-      document.getElementById("successTitle").textContent =
-        `तुमची ऑर्डर यशस्वीरित्या ${CONFIG.SHOP_NAME} यांच्याकडे प्राप्त झाली.`;
-      document.getElementById("successMeta").innerHTML =
-        `पावती क्र.: <strong>${invoiceNo}</strong> | एकूण बिल: <strong>${CONFIG.CURRENCY}${total}</strong><br>` +
-        `दुकानदार: ${CONFIG.OWNER_NAME} (${CONFIG.AREA})`;
-      document.getElementById("modalWaLink").href = waUrl;
-      document.getElementById("successModal").classList.add("show");
+      if (db) {
+        await set(ref(db, `orders/${orderId}`), orderPayload);
+        await set(ref(db, `orders/${orderId}/live`), {
+          status: "ऑर्डर नोंदवली",
+          updatedAt: Date.now()
+        });
+      }
 
-      window.location.href = waUrl;
+      const lines = items.map(i => `• ${i.name} (${i.unit}) x ${i.qty} = ₹${i.lineTotal}`).join("\n");
+      const invoiceText =
+        `🧾 *के. के. भाजीवाला — इनव्हॉइस*\n` +
+        `ऑर्डर आयडी: ${orderId}\n` +
+        `ग्राहक: ${customerName} (${customerPhone})\n` +
+        `पत्ता: ${customerAddress}\n\n` +
+        `${lines}\n\n` +
+        `*एकूण रक्कम: ₹${total}*`;
+
+      const waUrl = `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(invoiceText)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      cart = {};
+      renderProducts();
+      renderCart();
+      msg.className = "ok";
+      msg.textContent = `ऑर्डर सेव्ह झाली! Order ID: ${orderId}`;
+      document.getElementById("trackOrderIdInput").value = orderId;
     });
 
-    async function openPartnerLiveLocation(orderId) {
-      const statusEl = document.getElementById("trackerStatus");
-      if (!orderId) {
-        statusEl.textContent = "कृपया ऑर्डर क्रमांक (उदा. KK-123456) टाका.";
+    document.getElementById("trackBtn").addEventListener("click", () => {
+      const id = document.getElementById("trackOrderIdInput").value.trim();
+      const statusBox = document.getElementById("trackerStatus");
+      if (!id) return;
+      if (!db) {
+        statusBox.textContent = "Firebase कॉन्फिगर केल्यानंतर लाईव्ह ट्रॅकिंग दिसेल.";
         return;
       }
-      statusEl.textContent = `ऑर्डर ${orderId} साठी डिलिव्हरी पार्टनरचे लोकेशन तपासत आहे...`;
-      try {
-        const snap = await get(ref(db, `orders/${orderId}/live`));
-        const data = snap.val();
-        if (!data || typeof data.lat !== "number" || typeof data.lng !== "number") {
-          statusEl.textContent = `ऑर्डर ${orderId}: डिलिव्हरी पार्टनरचे लाईव्ह लोकेशन अजून उपलब्ध नाही.`;
+      onValue(ref(db, `orders/${id}/live`), (snap) => {
+        const val = snap.val();
+        if (!val) {
+          statusBox.textContent = "या आयडीची लाईव्ह माहिती मिळाली नाही.";
           return;
         }
-        const timeText = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString("mr-IN") : "";
-        const gmapsUrl = `https://maps.google.com/?q=${data.lat},${data.lng}`;
-        statusEl.innerHTML =
-          `📍 डिलिव्हरी पार्टनर लोकेशन (${orderId}): <strong>${data.lat.toFixed(5)}, ${data.lng.toFixed(5)}</strong> (${timeText}) — ` +
-          `<a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps वर उघडा</a>`;
-        window.open(gmapsUrl, "_blank", "noopener,noreferrer");
-      } catch (_) {
-        statusEl.textContent = "Firebase वरून लोकेशन वाचता आले नाही.";
-      }
+        const mapLink = (val.lat && val.lng)
+          ? ` — <a href="https://maps.google.com/?q=${val.lat},${val.lng}" target="_blank">नकाशा पहा</a>`
+          : "";
+        statusBox.innerHTML = `स्थिती: <b>${val.status || "प्रगतीत"}</b>${mapLink}`;
+      }, { onlyOnce: true });
+    });
+
+    function isToday(ts) {
+      if (!ts) return false;
+      const d = new Date(ts);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() &&
+             d.getMonth() === now.getMonth() &&
+             d.getDate() === now.getDate();
     }
 
-    document.getElementById("startLiveBtn").addEventListener("click", () => {
-      const orderId = document.getElementById("trackOrderId").value.trim();
-      const statusEl = document.getElementById("trackerStatus");
-      if (!orderId) {
-        statusEl.textContent = "डिलिव्हरी सुरू करण्यापूर्वी ऑर्डर क्रमांक टाका.";
-        return;
+    function getFilteredOrders() {
+      return Object.entries(latestOrdersObj || {})
+        .map(([id, data]) => ({ id, ...data }))
+        .filter(o => currentRange === "all" ? true : isToday(o.createdAt))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function renderAdminReports(ordersObj = {}) {
+      if (!isAdmin) return;
+      const orders = getFilteredOrders();
+
+      let totalAmount = 0;
+      let totalVegQty = 0;
+      const catMap = {};
+      const vegMap = {};
+
+      for (const order of orders) {
+        totalAmount += Number(order.total || 0);
+        const items = Array.isArray(order.items) ? order.items : [];
+        for (const item of items) {
+          const cat = item.category || "इतर";
+          const qty = Number(item.qty || 1);
+          const lineTotal = Number(item.lineTotal ?? (qty * Number(item.price || 0)));
+          totalVegQty += qty;
+
+          if (!catMap[cat]) catMap[cat] = { orderIds: new Set(), amount: 0 };
+          catMap[cat].orderIds.add(order.id);
+          catMap[cat].amount += lineTotal;
+
+          const key = `${item.name || "भाजी"}__${item.unit || ""}`;
+          if (!vegMap[key]) {
+            vegMap[key] = { name: item.name || "भाजी", category: cat, unit: item.unit || "", qty: 0, amount: 0 };
+          }
+          vegMap[key].qty += qty;
+          vegMap[key].amount += lineTotal;
+        }
       }
-      if (!navigator.geolocation) {
-        statusEl.textContent = "या फोनमध्ये GPS उपलब्ध नाही.";
-        return;
+
+      document.getElementById("adminKpis").innerHTML = `
+        <div class="kpi"><div class="kpi-label">एकूण ऑर्डर्स</div><div class="kpi-val">${orders.length}</div></div>
+        <div class="kpi"><div class="kpi-label">एकूण गेलेली नग/युनिट</div><div class="kpi-val">${totalVegQty}</div></div>
+        <div class="kpi"><div class="kpi-label">पूर्ण अमाऊंट टॅली</div><div class="kpi-val">₹${totalAmount}</div></div>
+      `;
+
+      document.getElementById("catShortlistBody").innerHTML = Object.entries(catMap)
+        .map(([cat, v]) => `<tr><td><b>${cat}</b></td><td>${v.orderIds.size}</td><td><b>₹${v.amount}</b></td></tr>`)
+        .join("") || `<tr><td colspan="3">डेटा नाही</td></tr>`;
+
+      document.getElementById("vegShortlistBody").innerHTML = Object.values(vegMap)
+        .sort((a, b) => b.amount - a.amount)
+        .map(v => `<tr><td><b>${v.name}</b></td><td>${v.category}</td><td>${v.unit}</td><td>${v.qty}</td><td><b>₹${v.amount}</b></td></tr>`)
+        .join("") || `<tr><td colspan="5">डेटा नाही</td></tr>`;
+
+      document.getElementById("adminOrdersList").innerHTML = orders.map(o => {
+        const live = o.live || {};
+        const gpsText = (live.lat && live.lng)
+          ? `<a href="https://maps.google.com/?q=${live.lat},${live.lng}" target="_blank">📍 GPS</a>`
+          : "GPS नाही";
+        const itemSummary = (o.items || []).map(i => `${i.name} (${i.qty})`).join(", ");
+        return `
+          <div class="order-card">
+            <div><b>${o.orderId || o.id}</b> — ${o.customerName || ""} (${o.customerPhone || ""}) | <b>₹${o.total || 0}</b></div>
+            <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">भाज्या: ${itemSummary}</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+              <select data-status-id="${o.id}">
+                <option value="नवीन ऑर्डर" ${o.status === "नवीन ऑर्डर" ? "selected" : ""}>नवीन ऑर्डर</option>
+                <option value="पॅकिंग सुरू" ${o.status === "पॅकिंग सुरू" ? "selected" : ""}>पॅकिंग सुरू</option>
+                <option value="डिलिव्हरीसाठी निघाले" ${o.status === "डिलिव्हरीसाठी निघाले" ? "selected" : ""}>डिलिव्हरीसाठी निघाले</option>
+                <option value="डिलिव्हर झाले" ${o.status === "डिलिव्हर झाले" ? "selected" : ""}>डिलिव्हर झाले</option>
+              </select>
+              <button type="button" class="btn-secondary" data-share-gps="${o.id}">माझे GPS पाठवा</button>
+              <span>${gpsText}</span>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div>ऑर्डर्स नाहीत.</div>`;
+
+      document.querySelectorAll("[data-status-id]").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          if (!db) return;
+          const id = sel.dataset.statusId;
+          await update(ref(db, `orders/${id}`), { status: sel.value });
+          await update(ref(db, `orders/${id}/live`), { status: sel.value, updatedAt: Date.now() });
+        });
+      });
+
+      document.querySelectorAll("[data-share-gps]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!db || !navigator.geolocation) return;
+          const id = btn.dataset.shareGps;
+          navigator.geolocation.getCurrentPosition(async (pos) => {
+            await update(ref(db, `orders/${id}/live`), {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              status: "डिलिव्हरीसाठी निघाले",
+              updatedAt: Date.now()
+            });
+            alert("लाइव्ह GPS अपडेट झाले.");
+          });
+        });
+      });
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const orders = getFilteredOrders();
+      const rows = [["OrderID", "Customer", "Phone", "Address", "Total", "Status", "Items"]];
+      for (const o of orders) {
+        const itemsStr = (o.items || []).map(i => `${i.name} x${i.qty}`).join(" | ");
+        rows.push([
+          o.orderId || o.id,
+          o.customerName || "",
+          o.customerPhone || "",
+          o.customerAddress || "",
+          o.total || 0,
+          o.status || "",
+          itemsStr
+        ]);
       }
-      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          set(ref(db, `orders/${orderId}/live`), {
-            lat,
-            lng,
-            updatedAt: Date.now()
-          }).catch(() => {});
-          statusEl.textContent = `📡 लाईव्ह शेअर सुरू (${orderId}) — ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-        },
-        () => {
-          statusEl.textContent = "GPS परवानगी नाकारली गेली किंवा सिग्नल नाही.";
-        },
-        { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
-      );
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kk-bhajiwala-${currentRange}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    document.getElementById("stopLiveBtn").addEventListener("click", () => {
-      if (watchId !== null) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-      }
-      document.getElementById("trackerStatus").textContent = "⏹️ लाईव्ह डिलिव्हरी ट्रॅकिंग थांबवले.";
+    document.getElementById("rangeTodayBtn").addEventListener("click", () => {
+      currentRange = "today";
+      document.getElementById("rangeTodayBtn").classList.add("active");
+      document.getElementById("rangeAllBtn").classList.remove("active");
+      renderAdminReports(latestOrdersObj);
     });
 
-    document.getElementById("partnerLocationBtn").addEventListener("click", () => {
-      const orderId = document.getElementById("trackOrderId").value.trim();
-      openPartnerLiveLocation(orderId);
+    document.getElementById("rangeAllBtn").addEventListener("click", () => {
+      currentRange = "all";
+      document.getElementById("rangeAllBtn").classList.add("active");
+      document.getElementById("rangeTodayBtn").classList.remove("active");
+      renderAdminReports(latestOrdersObj);
     });
 
-    document.getElementById("closeSuccessBtn").addEventListener("click", () => {
-      document.getElementById("successModal").classList.remove("show");
-      document.getElementById("receiptBox").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
     });
 
-    document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
-    document.getElementById("copyReceiptBtn").addEventListener("click", async () => {
-      if (!lastReceiptText) return;
-      try {
-        await navigator.clipboard.writeText(lastReceiptText);
-        alert("पावती कॉपी झाली.");
-      } catch (_) {
-        alert("पावती कॉपी करता आली नाही.");
-      }
-    });
+    if (db) {
+      onValue(ref(db, "products"), (snap) => {
+        const val = snap.val();
+        if (val) {
+          products = Object.values(val);
+          localStorage.setItem(VEG_LOCAL_KEY, JSON.stringify(products));
+          renderProducts();
+        }
+      });
+      onValue(ref(db, "orders"), (snap) => {
+        latestOrdersObj = snap.val() || {};
+        renderAdminReports(latestOrdersObj);
+      });
+    }
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    applyShopInfo();
     renderCategories();
     renderProducts();
-    renderSummary();
-
-    const params = new URLSearchParams(window.location.search);
-    const partnerTrackParam = params.get("partnerTrack");
-    if (partnerTrackParam) {
-      document.getElementById("trackOrderId").value = partnerTrackParam;
-      openPartnerLiveLocation(partnerTrackParam);
-      document.getElementById("trackerBox").scrollIntoView({ behavior: "smooth" });
-    }
+    renderCart();
+    applyAdminUI();
   </script>
 </body>
 </html>
